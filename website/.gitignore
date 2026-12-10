@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+
+paper/*.aux
+paper/*.log
+paper/*.out
+
+# Generated site, intermediate data, and paper artifacts.
+build/
+dist/
+paper/*.pdf
+paper/*-source.zip

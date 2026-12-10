@@ -1,0 +1,469 @@
+% !TEX program = xelatex
+% SAMANVAYA Tagset: consolidated printable handout
+% Compile with XeLaTeX. Upload this file to Overleaf and select XeLaTeX.
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1.65cm,headheight=14pt]{geometry}
+\usepackage{tcolorbox}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{pdflscape}      % Landscape page orientation
+\usepackage{booktabs}       % Clean horizontal table lines
+\usepackage{graphicx}       % For \resizebox to guarantee single-page fit
+\setdefaultlanguage{english}
+\setotherlanguage{sanskrit}
+\newfontfamily\sanskritfont[Script=Devanagari]{Noto Serif Devanagari}
+\newfontfamily\devanagarifont[Script=Devanagari]{Noto Serif Devanagari}
+
+\usepackage{longtable,booktabs,array,tabularx,multirow}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{SamBlue}{HTML}{173B57}
+\definecolor{SamTeal}{HTML}{2C7A7B}
+\definecolor{SamPale}{HTML}{EAF1F5}
+\definecolor{SamSand}{HTML}{E7C98B}
+
+\hypersetup{colorlinks=true,linkcolor=SamBlue,urlcolor=SamTeal}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\setlist[itemize]{nosep,leftmargin=1.4em}
+\titleformat{\section}{\Large\bfseries\color{SamBlue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{SamTeal}}{\thesubsection}{0.6em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textcolor{SamBlue}{\small SAMANVAYA Tagset}}
+\rhead{\textcolor{SamBlue}{\small NLTM Interlingua Initiative}}
+\cfoot{\thepage}
+
+\newcommand{\dv}[1]{{\devanagarifont #1}}
+\newcommand{\tagname}[1]{\texttt{\small #1}}
+\newcommand{\tablehead}[1]{\rowcolor{SamPale}\textbf{#1}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{SamBlue} SAMANVAYA Tagset}\\[3pt]
+{\large\color{SamTeal} Consolidated Reference Handout}\\[6pt]
+\small Sentence-level and word-level annotation categories
+\end{center}
+\vspace{3pt}
+\hrule
+\vspace{8pt}
+
+\section{Overview}
+
+The SAMANVAYA tagset is organized into two broad annotation levels:
+
+\begin{longtable}{p{2.5cm}p{4.1cm}p{8.2cm}}
+\toprule
+\tablehead{Level} & \tablehead{Tagset} & \tablehead{What it captures}\\
+\midrule
+Sentence level & Sentence Meaning & Communicative meaning or sentence type\\
+Sentence level & Sentence Structure & Simple, compound, and complex sentence structure\\
+Sentence level & Voice & Voice of the predicate\\
+Word level & Token Type & Broad grammatical and functional type of token\\
+Word level & MORPH & Tense, aspect, mood, inflectional, and pragmatic properties of word forms\\
+Word level & DEPENDENCY & Syntactic and semantic relations between tokens\\
+\bottomrule
+\end{longtable}
+
+\section{Characteristic Features}
+
+\begin{itemize}
+\item \textbf{Two annotation levels:} sentence-level annotation is distinguished from word-level annotation.
+\item \textbf{Token Type rather than a conventional POS-only layer:} the inventory classifies tokens according to their grammatical and functional behaviour.
+\item \textbf{Layered word annotation:} token type, morphology (including TAM), and dependency are represented as distinct annotation dimensions.
+\item \textbf{Grammatical coverage:} the inventory includes distinctions such as case, person, honorificity, inclusivity, evidentiality/reportative meaning, and clause relations.
+\item \textbf{Broad dependency coverage:} dependency labels include semantic roles, spatial and temporal relations, modifiers, clause relations, discourse functions, and punctuation.
+\item \textbf{Cross-linguistic orientation:} the categories make grammatical information explicit for comparison across Indian languages.
+\end{itemize}
+
+\section{Sentence-level Tagsets}
+
+\subsection{Sentence Meaning}
+
+\begin{longtable}{p{3.1cm}p{4.1cm}p{7.6cm}}
+\toprule
+\tablehead{Tag name} & \tablehead{Tag (Devanagari)} & \tablehead{English description}\\
+\midrule
+\tagname{vidhana-vakya} & \dv{विधानवाचक वाक्य} & Assertive / Declarative sentence\\
+\tagname{prashna-vakya} & \dv{प्रश्नवाचक वाक्य} & Interrogative sentence\\
+\tagname{udgara-vakya} & \dv{उद्गारवाचक वाक्य} & Exclamatory sentence\\
+\tagname{aagya-vakya} & \dv{आज्ञार्थक वाक्य} & Imperative sentence\\
+\tagname{iccha-vakya} & \dv{इच्छावाचक वाक्य} & Optative sentence\\
+\tagname{nishedha-vakya} & \dv{निषेधवाचक वाक्य} & Negative sentence\\
+\tagname{hetumad-vakya} & \dv{हेतु-हेतुमद् वाक्य} & Conditional sentence\\
+\tagname{sandeha-vakya} & \dv{संदेह वाक्य} & Dubitative sentence\\
+\bottomrule
+\end{longtable}
+
+\subsection{Sentence Structure}
+
+\begin{longtable}{p{3.1cm}p{4.1cm}p{7.6cm}}
+\toprule
+\tablehead{Tag name} & \tablehead{Tag (Devanagari)} & \tablehead{English description}\\
+\midrule
+\tagname{saral-vakya} & \dv{सरल वाक्य} & Simple sentence\\
+\tagname{samyukta-vakya} & \dv{संयुक्त वाक्य} & Compound sentence\\
+\tagname{mishra-vakya} & \dv{मिश्र वाक्य} & Complex sentence\\
+\bottomrule
+\end{longtable}
+
+\subsection{Voice}
+
+Unlike frameworks such as Universal Dependencies that annotate voice on individual verbs, Samanvaya treats voice (\textit{Prayoga}) as a sentence-level feature. Grounded in Paninian grammar and Indian treebanking traditions (e.g., AnnCorra), this reflects how voice governs the entire clause's \textit{Karaka} roles, case markers (\textit{Vibhakti}), and multi-word verb complexes across Indian languages.
+
+
+\begin{longtable}{p{3.1cm}p{4.1cm}p{7.6cm}}
+\toprule
+\tablehead{Tag name} & \tablehead{Tag (Devanagari)} & \tablehead{English description}\\
+\midrule
+\tagname{kartr-vachya} & \dv{कर्तृ-वाच्य} & Active voice\\
+\tagname{karma-vachya} & \dv{कर्म-वाच्य} & Passive voice\\
+\tagname{bhava-vachya} & \dv{भाव-वाच्य} & Impersonal passive voice\\
+\bottomrule
+\end{longtable}
+
+\section{Word-level Tagsets}
+
+\subsection{Token Type}
+
+The supplied inventory distinguishes the following token types. The descriptions below retain the scope stated in the source list.
+
+\begin{longtable}{p{2.7cm}p{3.2cm}p{9.0cm}}
+\toprule
+\tablehead{Token Type} & \tablehead{Functional label} & \tablehead{Definition / scope}\\
+\midrule
+\dv{नामवत्} & Nominal / indeclinable class & A non-verbal token class comprising nominal and indeclinable forms that do not carry finite verbal inflection.\\
+\dv{क्रियावत्} & Non-finite verb-derived form & A non-finite verb-derived form functioning as a nominal or adjectival unit.\\
+\dv{क्रियापद} & Finite verb & A verb form inflected for TAM and agreement, functioning as the predicate. \\
+
+\dv{संयोगमूलक क्रिया} & Noun/adjective + light-verb predicate & A noun/adjective + light verb combination forming a single predicate.\\
+\dv{विदेशी} & Foreign item & A lexical item originating from a non-native language that appears in a text either in its original script or adapted into the native script.\\
+\bottomrule
+\end{longtable}
+
+\subsection{MORPH: Tense, Aspect, and Mood}
+
+\subsubsection*{Tense}
+
+\begin{longtable}{p{3.3cm}p{5.2cm}p{6.4cm}}
+\toprule
+\tablehead{Feature} & \tablehead{Value (Devanagari)} & \tablehead{English description}\\
+\midrule
+Tense & \dv{भविष्यत्-साधारण} & Simple Future\\
+Tense & \dv{दूरस्थ-भविष्यत्} & Distant Future\\
+Tense & \dv{वर्तमान} & Present\\
+Tense & \dv{भूत-परोक्ष} & Non-Witnessed Past\\
+Tense & \dv{दूरस्थ-भूत} & Distant Past\\
+Tense & \dv{भूत-साधारण} & Simple Past\\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{Aspect}
+
+\begin{longtable}{p{3.3cm}p{5.2cm}p{6.4cm}}
+\toprule
+\tablehead{Feature} & \tablehead{Value (Devanagari)} & \tablehead{English description}\\
+\midrule
+Aspect & \dv{घटमान} & Continuous / Progressive\\
+Aspect & \dv{सामान्य} & Simple Perfective\\
+Aspect & \dv{पुराघटित} & Perfect\\
+Aspect & \dv{नित्यवृत्त} & Habitual\\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{Mood}
+
+\begin{longtable}{p{3.3cm}p{5.2cm}p{6.4cm}}
+\toprule
+\tablehead{Feature} & \tablehead{Value (Devanagari)} & \tablehead{English description}\\
+\midrule
+Mood & \dv{निर्देशक} & Indicative\\
+Mood & \dv{अनुज्ञा} & Imperative\\
+Mood & \dv{हेतुमत्} & Conditional\\
+Mood & \dv{प्रतिवास्तविक} & Counter-factual\\
+Mood & \dv{विरुद्धापेक्षा} & Contra-expectation\\
+Mood & \dv{विधि} & Subjunctive\\
+Mood & \dv{इच्छा} & Desire\\
+Mood & \dv{आशीर्वाद} & Benediction\\
+Mood & \dv{अनिवार्यता} & Obligation\\
+Mood & \dv{सामर्थ्य} & Ability\\
+Mood & \dv{सम्भावना} & Possibility\\
+Mood & \dv{अनिश्चितता} & Dubitative\\
+Mood & \dv{सन्तुष्टि} & Satisfactive\\
+Mood & \dv{सावधानसूचना} & Warning\\
+Mood & \dv{प्रस्ताव} & Hortative\\
+Mood & \dv{प्रतिवेदनात्मक} & Reportative\\
+\bottomrule
+\end{longtable}
+
+\subsection{MORPH: Inflectional Features}
+
+\begin{longtable}{p{3cm}p{5.5cm}p{6.4cm}}
+\toprule
+\tablehead{Feature} & \tablehead{Value (Devanagari)} & \tablehead{English description}\\
+\midrule
+Person & \dv{उत्तमपुरुष} & First person\\
+Person & \dv{मध्यमपुरुष-अनौपचारिक} & Second person, informal\\
+Person & \dv{मध्यमपुरुष-साधारण} & Second person, normal\\
+Person & \dv{मध्यमपुरुष-सादर} & Second person, respectful\\
+Person & \dv{प्रथमपुरुष} & Third person\\
+Number & \dv{एकवचन} & Singular\\
+Number & \dv{द्विवचन} & Dual\\
+Number & \dv{बहुवचन} & Plural\\
+Case & \dv{प्रथमा} & First case\\
+Case & \dv{द्वितीया} & Second case\\
+Case & \dv{तृतीया} & Third case\\
+Case & \dv{चतुर्थी} & Fourth case\\
+Case & \dv{पञ्चमी} & Fifth case\\
+Case & \dv{षष्ठी} & Sixth case\\
+Case & \dv{सप्तमी} & Seventh case\\
+Case & \dv{सम्बोधन} & Vocative case\\
+Gender & \dv{पुंलिङ्ग} & Masculine\\
+Gender & \dv{स्त्रीलिङ्ग} & Feminine\\
+Gender & \dv{नपुंसकलिङ्ग} & Neuter\\
+Gender & \dv{समानलिङ्ग} & Common gender\\
+\bottomrule
+\end{longtable}
+
+\subsection{MORPH: Pragmatic Features}
+
+\begin{longtable}{p{3.5cm}p{6.0cm}p{5.4cm}}
+\toprule
+\tablehead{Feature} & \tablehead{Value (as supplied)} & \tablehead{English description}\\
+\midrule
+Negation & \dv{सकारात्मक / अस्त्यर्थक} & Absent\\
+Negation & \dv{नकारात्मक / नास्त्यर्थक} & Present\\
+Negation & \dv{द्विनकारात्मक / द्विनास्त्यर्थक} & Double negation\\
+Honorificity & \dv{साधारण} & Absent\\
+Honorificity & \dv{सादर} & Present\\
+Inclusivity & \dv{साधारण} & Not applicable / unmarked\\
+Inclusivity & \dv{असमावेशन} & Exclusive\\
+Inclusivity & \dv{समावेशन} & Inclusive\\
+Emphasis & \dv{अनवधारण} & Absent\\
+Emphasis & \dv{अवधारण} & Present\\
+Interrogation & \dv{अप्रश्नवाचक} & Absent\\
+Interrogation & \dv{प्रश्नवाचक} & Present\\
+Confirmative & \dv{पुष्टि 0} & Absent\\
+Confirmative & \dv{पुष्टि 1} & Present\\
+Evidentiality / Reportative & \dv{ज्ञानस्रोत-स्वानुभूत 0} & Absent\\
+Evidentiality / Reportative & \dv{ज्ञानस्रोत-परानुभूत 1} & Present\\
+Conjunction & \dv{असमुच्चित} & Absent\\
+Conjunction & \dv{समुच्चित} & Present\\
+Humbleness & \dv{साधारण} & Absent\\
+Humbleness & \dv{विनयसूचक} & Present\\
+Classifier & Value not specified in source & Absent\\
+Classifier & Value not specified in source & Present\\
+Specifier & \dv{साधारण} & Absent\\
+Specifier & \dv{विशिष्ट} & Present\\
+Comparative & Value not specified in source & Absent\\
+Comparative & Value not specified in source & Present\\
+\bottomrule
+\end{longtable}
+
+\textit{Editorial note:} The supplied inventory leaves the value names blank for the present/absent entries under Classifier and Comparative. They are marked as unspecified here rather than inferred.
+
+\subsection{DEPENDENCY}
+
+The dependency labels below are reproduced as a consolidated inventory, with the English glosses supplied in the source list.
+
+\begin{longtable}{p{6.2cm}p{8.7cm}}
+\toprule
+\tablehead{Dependency label} & \tablehead{English gloss}\\
+\midrule
+\dv{\textbf{कारक-सम्बन्घ}} & \\
+\midrule
+\dv{कर्ता} & Doer / Subject / Agent\\
+\dv{अनुभव-कर्ता} & Experiencer\\
+\dv{कर्ता-कारक-षष्ठी} & Genitive Agent\\
+\dv{प्रयोजक-कर्ता} & Causative Agent\\
+\dv{प्रयोज्य-कर्ता} & Induced Agent\\
+\dv{मध्यस्थ-कर्ता} & Intermediary Agent\\
+\dv{कर्म} & Direct Object\\
+\dv{कर्म-कारक-षष्ठी} & Genitive Object\\
+\dv{गौणकर्म} & Secondary Object\\
+\dv{अनुभव-कर्म} & Emotive Stimulus / Target\\
+\dv{करण} & Instrument / Means\\
+\dv{सम्प्रदान} & Recipient / Beneficiary\\
+\dv{अपादान} & Source / Separation / Origin\\
+\dv{विपरिणाम} & Transformed Substance / Material\\
+\dv{प्रकृति} & Constituent Material\\
+\dv{देशाधिकरण} & General Spatial Location\\
+\dv{अभ्यन्तर} & Enclosed Location\\
+\dv{औपश्लेषिक} & Surface-Contact Location\\
+\dv{अभिव्यापक} & Pervasive Location\\
+\dv{सामीप्य} & Proximity Location\\
+\dv{कालाधिकरण} & Time / Temporal Interval\\
+\dv{विषयाधिकरण} & Subject Matter / Field\\
+\dv{सम्बन्ध-षष्ठी} & General Genitive Relation\\
+\midrule
+\dv{\textbf{कारकेतरसम्बन्ध}} & \\
+\midrule
+\dv{उपपदमूलक-सम्बन्ध} & Upapada-Governed Relation\\
+\dv{उपपद} & Upapada Governor\\
+\dv{विस्मयादि-बोधक} & Exclamatory Interjection\\
+\dv{सम्बोधन} & Vocative\\
+\dv{सम्बोधन-द्योतक} & Vocative Marker / Interjection\\
+\dv{विधेय} & Predicate Noun / Adjective\\
+\dv{वीप्सा-पूर्णाभ्यस्त} & Full Reduplication\\
+\dv{वीप्सा-अंशाभ्यस्त} & Partial Reduplication\\
+\\
+\midrule
+\dv{\textbf{विशेषण-सम्बन्ध}} & \\
+\midrule
+\dv{विशेषण} & Adjective\\
+\dv{क्रियाविशेषण} & Adverb\\
+\dv{तीव्रतादर्शी} & Intensifier / Quantifier\\
+\dv{नादानुकारी} & Onomatopoeia\\
+\midrule
+\dv{\textbf{प्रश्नवाचक}} & \\
+\midrule
+\dv{विकल्प-प्रश्नवाचक} & Alternative / Yes-No Question\\
+\midrule
+\dv{\textbf{समुच्चय}} & \\
+\midrule
+\dv{समुच्चित} & Conjoined Element\\
+\dv{समुच्चय-द्योतक} & Coordinating Conjunction / Marker\\
+\midrule
+\dv{\textbf{नकारात्मक-सम्बन्ध}} & \\
+\midrule
+\dv{नकारात्मक} & General Negation\\
+\dv{विशेष-नकारात्मक} & Special / Contextual Negation\\
+\midrule
+\dv{\textbf{प्रयोजनादि-सम्बन्ध}} & \\
+\midrule
+\dv{प्रयोजन} & Purpose / Goal\\
+\dv{हेतु} & Reason / Motivation\\
+\dv{भयहेतु} & Source of Fear\\
+\dv{अङ्गविकार} & Bodily Affliction\\
+
+\midrule
+\dv{\textbf{तुलनादि-सम्बन्ध}} & \\
+\midrule
+\dv{तुलना} & Comparison Base\\
+\dv{तुलना-द्योतक} & Comparison  Marker\\
+\dv{सादृश्य} & Simile Object / Counterpart\\
+\dv{सादृश्य-द्योतक} & Simile Marker\\
+\dv{निर्धारण} & Specification / Set Determination\\
+
+\midrule
+\dv{\textbf{वाक्य-सम्बन्ध}} & \\
+\midrule
+\dv{वाक्यसंयोजक} & Clause Joiner\\
+\dv{वाक्यकर्म} & Complement Clause / Object Clause\\
+\dv{वाक्यकर्म-द्योतक} & Complement Clause Marker\\
+\dv{उक्ति} & Quoted Utterance\\
+\dv{अनुसार} & Conformity / Reference\\
+\dv{वाक्यांश-योजक} & Sentence-Part Joiner\\
+\dv{स्वरूप} & Form / Nature\\
+\dv{स्वरूप-द्योतक} & Form Marker\\
+\midrule
+\dv{\textbf{क्रियासम्बन्ध}} & \\
+\midrule
+
+\dv{समुच्चितक्रिया} & Coordinate Verb\\
+\dv{सापेक्ष-क्रिया} & Conditional / Dependent Verb\\
+\dv{क्रियोपमा} & Verb Simile\\
+\dv{पूर्वकाल} & Anterior Action / Conjunctive Participle\\
+\dv{समानकाल} & Simultaneous Action\\
+\dv{अभ्यासगतकाल} & Habitual Reduplicated Action\\
+\dv{कृदन्त-विशेषण} & Participial Modifier\\
+\midrule
+\dv{\textbf{विरामादि-चिह्न}} & \\
+\midrule
+\dv{विरामादि-चिह्न} & Punctuation Mark\\
+\bottomrule
+\end{longtable}
+
+\section{SAMANVAYA Annotated Sample Sentence}
+\begin{landscape}
+\thispagestyle{empty}
+
+\section*{Samanvaya Annotated Sample (Sentence ID: 183)}
+
+% --- Sentence-Level Annotation Box ---
+\begin{tcolorbox}[colback=gray!10, colframe=black!70, boxrule=0.8pt, arc=2mm, left=6pt, right=6pt, top=4pt, bottom=4pt]
+    \textbf{Hindi Sentence (183):} {\large \dv{अच्छे\_से पढ़ोगे तो अच्छा काम मिलेगा।}} \\[4pt]
+    \textbf{Sentence-Level Tags:} \quad 
+    \textbf{Structure:} \dv{मिश्रवाक्य} \quad $\vert$ \quad 
+    \textbf{Semantics:} \dv{हेतु-हेतुमद् वाक्य} \quad $\vert$ \quad 
+    \textbf{Voice:} \dv{कर्तृवाच्य}
+\end{tcolorbox}
+
+\vspace{0.3cm}
+
+% --- Token-Level Morphological & Syntactic Table ---
+\noindent\resizebox{\linewidth}{!}{%
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{} c c l l l l l l l c l l cccccccc l @{}}
+\toprule
+\textbf{Sent} & \textbf{Tok} & \textbf{Word} & \textbf{Lemma} & \textbf{POS} & \textbf{Tense} & \textbf{Aspect} & \textbf{Mood} & \textbf{Person} & \textbf{Number} & \textbf{Case} & \textbf{Gender} & \multicolumn{8}{c}{\textbf{Additional Morph/Boolean Flags}} & \textbf{Dependency Relation (Head)} \\
+\midrule
+183 & 1 & \dv{अच्छे\_से} & \dv{अच्छा} & \dv{नामवत्} & -- & -- & -- & -- & \dv{एकवचन} & \dv{तृतीया} & \dv{समानलिङ्ग} & No & No & No & No & No & No & No & No & 1 \dv{अच्छे\_से} \dv{क्रियाविशेषण} 2 \\
+183 & 2 & \dv{पढ़ोगे} & \dv{पढ़ना} & \dv{क्रियापद} & \dv{भविष्यत्\_साधारण} & \dv{सामान्य} & \dv{निर्देशक} & \dv{मध्यमपुरुष\_साधारण} & \dv{बहुवचन} & -- & \dv{पुंलिङ्ग} & No & No & No & No & No & No & No & No & 2 \dv{पढ़ोगे} \dv{सापेक्षक्रिया} 6 \\
+183 & 3 & \dv{तो} & \dv{तो} & \dv{नामवत्} & -- & -- & -- & -- & -- & -- & -- & No & No & No & No & No & No & No & No & 3 \dv{तो} \dv{वाक्यांश\_योजक} 6 \\
+183 & 4 & \dv{अच्छा} & \dv{अच्छा} & \dv{नामवत्} & -- & -- & -- & -- & \dv{एकवचन} & \dv{प्रथमा} & \dv{पुंलिङ्ग} & No & No & No & No & No & No & No & No & 4 \dv{अच्छा} \dv{विशेषण} 6 \\
+183 & 5 & \dv{काम} & \dv{काम} & \dv{नामवत्} & -- & -- & -- & -- & \dv{एकवचन} & \dv{प्रथमा} & \dv{पुंलिङ्ग} & No & No & No & No & No & No & No & No & 5 \dv{काम} \dv{कर्म} 6 \\
+183 & 6 & \dv{मिलेगा} & \dv{मिलना} & \dv{क्रियापद} & \dv{भविष्यत्\_साधारण} & \dv{सामान्य} & \dv{निर्देशक} & \dv{प्रथमपुरुष} & \dv{एकवचन} & -- & \dv{पुंलिङ्ग} & No & No & No & No & No & No & No & No & 6 \dv{मिलेगा} (ROOT) \\
+183 & 7 & \dv{।} & -- & -- & -- & -- & -- & -- & -- & -- & -- & No & No & No & No & No & No & No & No & 7 \dv{।} \dv{विरामादिचिह्न} 6 \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{0.3cm}
+%\noindent{\small \textit{Note:} Empty tab-separated cells in the raw tabular format are represented as ``--'' for visual clarity.}
+
+\end{landscape}
+
+
+\section{Contributors}
+	\begin{tabular}{lll}
+			Chaitali Dangarikar$^1$ & 
+            Arnab Bhattacharya$^1$ & 
+			Hrishikesh Terdalkar$^3$ \\ 
+            Karthika N J$^2$ &
+            Shubhangi Agrawal$^1$ &
+            Pramit Bhattacharyya$^1$ \\
+            Ramamurthy S &
+            Chetana K L &
+            Ganesh Ramakrishnan$^2$ \\ 
+            Pallavi Chowdhury &
+            Krishnapriya P S &
+            Srinidhi Balasubramanian \\
+   %          \textcolor{gray}{Annarao Kulkarni$^3$} &
+   %          \textcolor{gray}{Chaitanya S Lakkundi$^4$} & 
+   %          \textcolor{gray}{Shivani V$^4$}
+		\end{tabular}
+   \subsection{About the Contributors} 
+   \begin{itemize}
+       \item{\bf Group Leaders:} Prof. Arnab Bhattacharya, Prof. Ganesh Ramakrishnan
+       \item{\bf Development and Pipeline:} Prof. Hrishikesh Terdalkar, Prof. Pramit Bhattacharya, Karthika N J, Shubhangi Agrawal, Srinidhi Balasubramanian
+       \item{\bf Language Experts:} Chaitali Dangarikar, Ramamurthy S, Chethana K L, Krishnapriya P S, Pallavi Chawdhury  
+   \end{itemize}
+\section*{Resources \& Contact}
+For access to the complete \textbf{Samanvaya}  annotation guidelines, tagset, 6 languages parallel grammar-aware dataset,  annotated datasets, or pre-trained/LLM assisted NLP models, please reach out to the development team:
+
+\begin{itemize}  
+    \item \textbf{Contact Person}
+    \item \textbf{Email:}
+    \item \textbf{Project Repository} 
+    \item \textbf{Website:}\url{https://your-project-link.org}
+    \item \textbf{SAMANVAYA Book}
+\end{itemize}
+
+\noindent \textit{\small Note: When requesting datasets or models, please briefly mention your institutional affiliation and intended research use.}
+
+
+\vfill
+\begin{center}
+\small\color{SamTeal} SAMANVAYA Tutorial \textbar\ ICON 2026
+\end{center}
+
+\end{document}

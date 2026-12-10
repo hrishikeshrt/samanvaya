@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore Samanvaya dependency, morphology, sentence tags and token types, with examples across six Indian languages.">
+  <link rel="canonical" href="<!--SITE_URL-->">
+  <title>Samanvaya · Tagset reference</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-script" lang="sa">समन्वय</span><span class="brand-name">Samanvaya<small>Tagset reference</small></span></a>
+  <p class="header-description">A common grammatical framework for Indian languages</p>
+  <a class="tutorial-link" href="tutorial/">Tutorial</a>
+</header>
+<main>
+  <div class="reference-heading"><div><p class="overline">Six languages · Four scripts</p><p class="language-line">Sanskrit · Hindi · Marathi · Bengali · Kannada · Malayalam</p></div><nav class="view-switch" aria-label="Reference views"><button type="button" data-view="compare" class="active" aria-pressed="true">Compare tags</button><button type="button" data-view="all" aria-pressed="false">All tags</button></nav></div>
+  <section id="compare-view" aria-label="Compare tags">
+    <section class="controls" aria-label="Select tags">
+      <label>Tagset<select id="kind"><optgroup label="Sentence level"><option value="sentence_meaning">Sentence meaning</option><option value="sentence_structure">Sentence structure</option><option value="voice">Voice</option></optgroup><optgroup label="Word level"><option value="dependency">Dependency</option><option value="token">Token types</option><option value="morphology">Morphology</option></optgroup></select></label>
+      <label>Category<select id="category"></select></label>
+      <label>Language<select id="language"><option value="">All languages</option></select></label>
+      <label>Find a tag<input id="search" type="search" placeholder="Search tag names…"></label>
+    </section>
+    <section class="tag-picker"><div class="section-heading"><h1>Choose tags</h1><p>Compare categories within one tagset. Each tagset remembers your selection.</p></div><div id="tags" aria-label="Tags to compare"></div></section>
+    <section id="selection-bar" aria-label="Selected tags"><div id="selected-tags"></div><button id="clear-selection" type="button">Clear selection</button></section>
+    <div id="definitions"></div>
+    <p id="count" role="status" aria-live="polite"></p>
+    <div id="comparison" class="table-scroll"></div>
+  </section>
+  <section id="all-tags-view" hidden><div class="section-heading"><h1>All tags</h1><p>All sentence-level and word-level tagsets in one reference.</p></div>
+    <div class="list-controls"><label>Tagset<select id="list-kind"><option value="">All tagsets</option><optgroup label="Sentence level"><option value="sentence_meaning">Sentence meaning</option><option value="sentence_structure">Sentence structure</option><option value="voice">Voice</option></optgroup><optgroup label="Word level"><option value="dependency">Dependency</option><option value="token">Token types</option><option value="morphology">Morphology</option></optgroup></select></label><label>Search the full list<input id="list-search" type="search" placeholder="Category, tag or description…"></label></div>
+    <p id="list-count" role="status"></p><div id="all-tags-table" class="tag-list-scroll"></div>
+  </section>
+  <noscript><p>Enable JavaScript to select and compare tags. All examples are listed below.</p></noscript>
+  <div id="examples"><!--EXAMPLES--></div><div id="catalog-source"><!--CATALOG--></div>
+</main>
+<footer class="site-footer"><span>Samanvaya · A common tagset for Indian languages</span><a href="tutorial/">Learn the annotation framework</a></footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="samanvaya-tutorial-bridge" content="temporary"><meta http-equiv="refresh" content="0; url=<!--TUTORIAL_URL-->"><link rel="canonical" href="<!--TUTORIAL_URL-->"><title>Samanvaya tutorial</title><link rel="stylesheet" href="../style.css"></head><body><main class="tutorial-bridge"><h1>Samanvaya tutorial</h1><p>The tutorial is currently hosted on its existing website.</p><p><a id="tutorial-destination" href="<!--TUTORIAL_URL-->">Continue to the tutorial</a></p><p><a href="../index.html">Back to the tagset reference</a></p></main><script>
+const destination = new URL(document.getElementById('tutorial-destination').href);
+destination.search = location.search;
+destination.hash = location.hash;
+location.replace(destination.href);
+</script></body></html>

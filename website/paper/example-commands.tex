@@ -1,0 +1,33 @@
+% The definition/lookup commands are copied from book/preamble/commands.tex.
+\newcommand{\defineexample}[2]{\expandafter\def\csname #1\endcsname{#2}}
+\newcommand{\showexample}[1]{\csname #1\endcsname}
+\providecommand{\textiso}[1]{{\isofont #1}}
+\newcounter{samanvayaexample}
+\newenvironment{samanvayaexample}[1]{%
+  \refstepcounter{samanvayaexample}\par\medskip
+  \noindent\textbf{Example \thesamanvayaexample. #1}\par\smallskip
+  \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}%
+}{\endgroup\par\medskip}
+% Compact paper renderers preserve the book's eight-argument interfaces.
+% Dependency: tag, sentence, ISO, gloss, translation, unused logo, scale, diagram.
+\newcommand{\depexsan}[8]{%
+  \begin{samanvayaexample}{#1 \textnormal{(Sanskrit; dependency)}}
+  \begin{tabularx}{\linewidth}{@{}p{.17\linewidth}X@{}}
+  Sentence & \san{#2}\\
+  Transliteration & \textiso{#3}\\
+  Gloss & #4\\
+  Translation & #5
+  \end{tabularx}\par\smallskip
+  \centerline{\includegraphics[width=.39\linewidth]{#8}}
+  \end{samanvayaexample}}
+% Morphology: category, tag, level, sentence, ISO, gloss, English, Sanskrit.
+\newcommand{\morphexsan}[8]{%
+  \begin{samanvayaexample}{#1: #2 \textnormal{(Sanskrit; morphology)}}
+  \begin{tabularx}{\linewidth}{@{}p{.17\linewidth}X@{}}
+  Marked at & #3\\
+  Sentence & \san{#4}\\
+  Transliteration & \textiso{#5}\\
+  Gloss & #6\\
+  Translation & #7
+  \end{tabularx}
+  \end{samanvayaexample}}

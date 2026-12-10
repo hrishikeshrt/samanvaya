@@ -1,0 +1,43 @@
+% Filename-based font loading supports both local XeLaTeX and arXiv.
+% The four Indic script families cover all six languages.
+\usepackage{fontspec}
+
+\setmainfont{texgyrepagella-regular.otf}[
+  BoldFont=texgyrepagella-bold.otf,
+  ItalicFont=texgyrepagella-italic.otf,
+  BoldItalicFont=texgyrepagella-bolditalic.otf
+]
+
+\newfontfamily\devanagarifont{NotoSerifDevanagari-Regular.ttf}[
+  Path=fonts/,
+  Script=Devanagari,
+  AutoFakeBold=1.6
+]
+\newfontfamily\bengalifont{NotoSerifBengali-Regular.ttf}[
+  Path=fonts/,
+  Script=Bengali,
+  AutoFakeBold=1.6
+]
+\newfontfamily\kannadafont{NotoSerifKannada-Regular.ttf}[
+  Path=fonts/,
+  Script=Kannada,
+  AutoFakeBold=1.6
+]
+\newfontfamily\malayalamfont{NotoSerifMalayalam.ttf}[
+  Path=fonts/,
+  Script=Malayalam,
+  AutoFakeBold=1.6
+]
+
+\newcommand{\san}[1]{{\devanagarifont #1}}
+\newcommand{\hin}[1]{{\devanagarifont #1}}
+\newcommand{\mar}[1]{{\devanagarifont #1}}
+\newcommand{\ben}[1]{{\bengalifont #1}}
+\newcommand{\kan}[1]{{\kannadafont #1}}
+\newcommand{\mal}[1]{{\malayalamfont #1}}
+
+% ISO 15919 support, including m with dot above.
+\newfontfamily\isofont{NotoSerif-Regular.ttf}[
+  Path=fonts/,
+  AutoFakeBold=1.6
+]

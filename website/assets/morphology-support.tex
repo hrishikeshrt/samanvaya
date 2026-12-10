@@ -1,0 +1,13 @@
+% Load after the book's language commands. No diagrams or invented translations.
+\providecommand{\defineexample}[2]{\expandafter\def\csname #1\endcsname{#2}}
+\providecommand{\showexample}[1]{\csname #1\endcsname}
+% category, Indian tag, level, ISO language code, sentence, ISO transliteration, gloss, highlighted tokens
+\newcommand{\samanvayamorphex}[8]{%
+  \par\medskip\noindent\textbf{#1: {\san{#2}}}\quad\texttt{#4}\quad(#3)\par
+  \begingroup
+  \ifcsname #4\endcsname\csname #4\endcsname{#5}\else #5\fi\par
+  \endgroup
+  \noindent\ifcsname textiso\endcsname\textiso{#6}\else\textit{#6}\fi\par
+  \noindent Gloss: #7\par
+  \par\medskip
+}
