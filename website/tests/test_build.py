@@ -120,7 +120,7 @@ class BuildTests(unittest.TestCase):
         for link in parser.links:
             if link.startswith('#'):
                 self.assertIn(link[1:], parser.ids)
-            else:
+            elif not link.startswith(('https://', 'http://')):
                 self.assertTrue((self.out / link).is_file() or (self.out / link / 'index.html').is_file(), link)
     def test_public_contains_no_internal_exports(self):
         self.assertFalse(list(self.out.rglob('*.json')))
