@@ -20,7 +20,7 @@ Open http://localhost:8000. The interface follows the original tag viewer: choos
 
 The page works directly from `dist/index.html` without a server or fetched JSON. Without JavaScript, all examples remain readable. Public `dist/` contains only HTML, CSS, JavaScript and diagram images. JSON, XLSX, audits, DOT and LaTeX are generated into the separate `build/` folder and are not served. Each example has a link that restores its tag/category/language selection. Source-row IDs remain stable while source rows stay in place; inserting/reordering rows changes morphology IDs.
 
-Deploy the contents of `dist/` to any static host. See [PUBLISHING.md](PUBLISHING.md) for copying to `../../samanvaya-tagset.github.io/docs`, the temporary `tutorial/` redirect, and later tutorial migration. `site.toml` supplies the canonical domain and temporary tutorial host. No remote publishing is performed by this project.
+Deploy the contents of `dist/` to any static host. `site.toml` supplies the canonical domain and temporary tutorial host. No remote publishing is performed by this project.
 
 ```sh
 .venv/bin/python build.py --dependency examples.xlsx --morphology TAM-Tags_v2.xlsx --output dist
@@ -34,7 +34,7 @@ Deploy the contents of `dist/` to any static host. See [PUBLISHING.md](PUBLISHIN
 - `build/data.json`: versioned structured catalogue and examples; original file/sheet/row, example part, input SHA-256 hashes, preserved wording, graph nodes/edges and review codes (private build data).
 - `build/TAM-Tags_v2.normalized.xlsx`: normalized authoritative catalogue and example sheets, with one example per row, comma-separated highlighted tokens and provenance. `build/examples.normalized.xlsx`: curated dependency sheet with the repaired graph. These are **curated exports**, not replacements for the original workbooks' auxiliary sheets, formulas, pivot tables or formatting. Exported cell values are literal strings.
 - `build/corrections.json`: every mechanical text change and row split, with before/after values and reason.
-- `build/issues.json` and `build/audit.md`: row-level findings plus editorial questions. See also [REVIEW.md](REVIEW.md).
+- `build/issues.json` and `build/audit.md`: row-level findings plus editorial questions.
 - `build/morphology-examples.tex` and `morphology-support.tex`: book-ready definitions and a dedicated rendering macro. Missing English/Sanskrit translations are not invented from glosses.
 - `build/examples.tex`: dependency definitions compatible with the book's `defineexample` / `depex<language>` commands. Stored transliterations are preserved (missing ones reported). Default diagram arguments use the book's existing `empty.png`; `--render-graphs` generates and references actual PNGs.
 - `build/graphs/*.dot`: dependency diagrams in the source script, without automatic retransliteration. Graphviz PNG output depends on installed fonts; use appropriate Indic fonts.
@@ -72,7 +72,7 @@ Exact catalogue matches receive `tag_id`; spelling/category/value differences re
 
 `consolidated.py` extracts the selected tables from `paper/consolidated.tex` (override with `build.py --consolidated PATH`): eight sentence-meaning tags, three sentence-structure tags, three sentence-level voice tags, and five token types. The code handles the handout's specific table conventions and fails explicitly if an expected section or row structure changes. It does not execute TeX or interpret markup as HTML. `build/data.json` contains these definitions in `reference_tags` and their sample illustrations alongside the original examples. The public site still contains no source-file downloads.
 
-The consolidated token types differ from the workbook's morphology catalogue, especially whether indeclinables form a separate type. They remain traceable as separate inventories until this distinction is resolved. The All tags view identifies which tagset an entry belongs to. See `REVIEW.md` and `build/issues.json` for the recorded discrepancy. The consolidated document itself is never modified by the builder.
+The consolidated token types differ from the workbook's morphology catalogue, especially whether indeclinables form a separate type. They remain traceable as separate inventories until this distinction is resolved. The All tags view identifies which tagset an entry belongs to. See `build/issues.json` for the recorded discrepancy. The consolidated document itself is never modified by the builder.
 
 ## Full website inventory and older examples
 
