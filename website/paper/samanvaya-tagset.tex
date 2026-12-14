@@ -74,68 +74,79 @@
   through the accompanying reference website.
 \end{abstract}
 
-\section{Grammatical basis}
+\section{Introduction}
 
-\emph{Samanvaya: An Interlingua for Unity of Indian Languages}~\cite{book}
-presents a common account of Indian-language grammatical structure. The book brings together dependency
-relations, word grouping, morphology, and sentence-level descriptions,
-illustrated through Sanskrit, Hindi, Marathi, Bengali, Kannada, and Malayalam.
-These languages span four scripts and Indo-Aryan and Dravidian traditions.
+The book \emph{Samanvaya: An Interlingua for Unity of Indian
+Languages}~\cite{book} presents a common account of the grammatical structure
+of Indian languages. It covers dependency relations, word grouping, morphology
+and sentence-level properties, and illustrates each of them with examples from
+Sanskrit, Hindi, Marathi, Bengali, Kannada and Malayalam. These six languages
+are written in four different scripts and belong to both the Indo-Aryan and
+the Dravidian families. As the preface of the book puts it,
 
 % Verbatim excerpt from book/frontmatter/preface.tex, attributed below.
-The preface states:
 \begin{quote}\small
   ``Central to Samanvaya are dependency relations that draw upon the principles
   of Sanskrit grammar while also incorporating features from various native
   Indian languages.''~\cite{book}
 \end{quote}
-Word grouping is necessary when orthographic conventions divide comparable
-constructions differently. Samanvaya treats auxiliary chains and compound
-predicates as grammatical units where the analysis calls for grouping,
-including when their components are written separately. The dependency graph
-is defined over these units. The choice of unit must therefore precede the
-assignment of a relation.
 
-\section{Relation to existing schemes}
+In this paper, we describe the Samanvaya tagset, i.e., the tags used for
+annotation in the book, as a resource in its own right.
 
-Computational accounts of Indian languages have drawn on Pāṇinian grammar
-to describe participant roles and their relation to case marking~\cite{paninian}.
-Samanvaya adopts this grammatical orientation and supplies a common inventory
-with examples from six languages. Its dependency terminology should be read
-in that tradition, particularly when comparing a \textit{kāraka} relation
-with a surface subject or object label.
+A central notion in Samanvaya is that of a \emph{word group}. Languages differ
+in where they place word boundaries in writing. For example, the Hindi verb
+\hin{पकाता है} (\textiso{pakātā hai}, `cooks') is written as two words, whereas
+its Marathi counterpart \mar{शिजवतो} (\textiso{śijavatō}) is a single word.
+Samanvaya treats such auxiliary chains, as well as compound predicates, as
+single grammatical units wherever the analysis calls for it, irrespective of
+how they are written. The dependency graph is then defined over these units.
+Consequently, the units have to be decided before any relation can be
+assigned (Section~\ref{sec:dependency}).
+
+\section{Related Work}
+
+Computational work on Indian languages has long drawn on Pāṇinian grammar,
+particularly for describing the roles of participants in an action and how
+these roles relate to case marking~\cite{paninian}. Samanvaya follows the same
+grammatical orientation, and its dependency labels should be read in this
+tradition. For instance, the \textit{kāraka} relation \tagname{kartā} is not
+the same as a surface subject.
 
 The Language Technologies Research Centre (LTRC), IIIT Hyderabad, developed
-AnnCorra as a common scheme for part-of-speech (POS) and chunk tagging across
+AnnCorra as a common scheme for part-of-speech (POS) and chunk annotation of
 Indian languages~\cite{anncorra}. Its POS tags identify lexical categories,
-with gender, number, and person supplied through morphological analysis.
-Chunk tags distinguish units such as noun groups and finite and non-finite
-verb groups. The LTRC dependency framework uses Pāṇinian
-\textit{kāraka} and other relations to represent syntactico-semantic
-structure, as illustrated in the Hindi/Urdu treebank~\cite{hutb}.
-Samanvaya shares this separation of grammatical categories, features, and
-relations. Its token types, sentence-level tagsets, and morphological values
-provide the particular classification described here.
+while gender, number and person come from morphological analysis. Chunk tags
+mark units such as noun groups and finite and non-finite verb groups. The LTRC
+dependency framework uses Pāṇinian \textit{kāraka} and other relations to
+represent syntactico-semantic structure, as in the Hindi/Urdu
+treebank~\cite{hutb}. Samanvaya shares this separation of categories, features
+and relations. The token types, the sentence-level tags and the morphological
+values described in this paper are, however, specific to Samanvaya.
 
-Universal Dependencies~\cite{ud} also separates part-of-speech categories,
-morphological features, and dependency relations in a cross-linguistic
-scheme. Samanvaya additionally specifies sentence-level meaning, structure,
-and voice inventories and uses the token-type classes described below.
-Converting between the schemes requires decisions about units, feature
-scope, and label correspondence. A formal mapping or comparative evaluation
-is outside the present account.
+Universal Dependencies (UD)~\cite{ud} also keeps POS categories, morphological
+features and dependency relations separate, in a scheme meant for all
+languages. In addition to these, Samanvaya has tags for the meaning, structure
+and voice of a sentence, and uses the token types described in
+Section~\ref{sec:token}. Converting between the two schemes would require
+decisions about units, the scope of features and the correspondence between
+labels. We do not attempt such a mapping, or a comparative evaluation, in this
+paper.
 
-\section{Tagset organization}
+\section{Overview of the Tagset}
 
-The classification distinguishes sentence-level properties from
-word-level properties. The sentence-level tagsets describe meaning, structure,
-and voice. Word-level tagging records token type, morphology, and dependency
-relations. Morphology comprises TAM, inflectional, and pragmatic features.
-A nominal token type, its case
-value, and its relation to a verb are recorded in separate fields.
-
-Sentence-level values describe the construction. Word-level values apply
-to the selected words or word groups.
+Samanvaya separates properties of a sentence from properties of the words in
+it. At the sentence level, there are three tagsets, for the \emph{meaning},
+the \emph{structure} and the \emph{voice} of a sentence, with
+\sentenceMeaningCount, \sentenceStructureCount{} and \voiceTagCount{} values,
+respectively. At the word level, every word or word group is tagged with its
+\emph{token type}, its \emph{morphology} and its \emph{dependency relation} to
+its head. There are \tokenTypeCount{} token types and \morphologyTagCount{}
+morphological values. Of the latter, \tamValueCount{} are tense, aspect and
+mood (TAM) values, and the remaining \morphValueCount{} are inflectional and
+pragmatic values. The dependency tagset has \dependencyTagCount{} relations,
+along with a separate label for punctuation. Table~\ref{tab:statistics} gives
+the number of values in each tagset.
 
 \begin{table}[!ht]
   \centering
@@ -167,54 +178,54 @@ to the selected words or word groups.
       \bottomrule
     \end{tabular}
   \end{minipage}
-  \caption{Values in the inventory: morphology, including TAM (left), and sentence
-  and other word-level tagsets (right).}
+  \caption{Number of values in each tagset: morphology, including TAM (left),
+  and the sentence-level and other word-level tagsets (right).}
   \label{tab:statistics}
 \end{table}
 
-\section{Inventory and coverage}
+These tags are recorded in separate fields. For a noun, for example, the token
+type, the case and the relation to the verb are three different tags. This
+allows the same relation to be realized through different cases, across
+languages as well as across voice constructions within a language. The
+numbers above describe the tagset as a whole; which categories apply to a
+particular language, and how they are realized, is specific to that language.
 
-The inventory has \sentenceTagCount{} sentence-level values:
-\sentenceMeaningCount{} for meaning, \sentenceStructureCount{} for structure,
-and \voiceTagCount{} for voice. At word level it distinguishes
-\tokenTypeCount{} token types and \morphologyTagCount{} morphological values:
-\tamValueCount{} TAM values and \morphValueCount{} other inflectional/pragmatic
-values (Table~\ref{tab:statistics}). The morphology total counts TAM,
-inflectional, and pragmatic values. The dependency inventory contains
-\dependencyTagCount{} relation labels
-and a separate punctuation label. Counts describe the tagset; category applicability and realization remain
-language-specific.
+\section{Sentence-level Tags}
 
-\section{Sentence-level tagsets}
+\subsection{Sentence Meaning}
 
-\subsection{Sentence meaning}
+There are eight values for sentence meaning: declarative, interrogative,
+exclamatory, imperative, optative, negative, conditional and dubitative.
+Together, they capture the communicative force of a sentence, its polarity and
+the kind of statement it makes. Sentence meaning is tagged separately from
+verbal mood. An imperative verb form is part of the morphological analysis,
+whereas an imperative sentence is part of the sentence-level analysis.
 
-The eight values are declarative, interrogative, exclamatory, imperative,
-optative, negative, conditional, and dubitative. They cover communicative
-force, polarity, and the interpretation of a construction. Sentence meaning
-is recorded separately from verbal mood: an imperative verbal form is a
-morphological analysis, whereas an imperative sentence is a sentence-level
-analysis.
+\subsection{Sentence Structure}
 
-\subsection{Sentence structure}
-
-The three structural values are simple, compound, and complex. They describe
-clause organization independently of sentence meaning. In a conditional
-construction, for example, the conditional label records the relation of a
-condition to its consequence; a complex-sentence label records the clause
+A sentence is tagged as simple, compound or complex. This describes how its
+clauses are organized, independent of its meaning. A conditional sentence, for
+instance, is tagged as conditional for its meaning, i.e., for the relation
+between a condition and its consequence, and as complex for its clause
 structure.
 
 \subsection{Voice}
+\label{sec:voice}
 
-Voice is assigned at sentence level, with active, passive, and impersonal
-passive values. It concerns the predicate and the configuration of participant
-roles and case marking. A passive construction can change case marking while
-retaining a participant's \tagname{kartā} relation. Voice and dependency role
-are consequently recorded separately.
+Voice is tagged at the sentence level as active, passive or impersonal
+passive. It concerns the predicate and the arrangement of participants and
+their case marking. In a passive sentence, the case marking changes, but the
+participant keeps its \tagname{kartā} relation. For example, Devadatta is the
+\tagname{kartā} both in the active Sanskrit sentence \san{देवदत्तः ओदनं पचति}
+(\textiso{dēvadattaḥ ōdanaṁ pacati}, `Devadatta cooks rice') and in its passive
+counterpart \san{देवदत्तेन ओदनं पच्यते} (\textiso{dēvadattēna ōdanaṁ
+pacyatē}, `rice is being cooked by Devadatta'). For this reason, voice and dependency
+relations are tagged separately.
 
-\section{Token-type tagset}
+\section{Token Types}
+\label{sec:token}
 
-The five token types classify forms and predicate constructions as follows:
+There are five token types:
 \begin{description}[style=nextline,leftmargin=1.5em,labelindent=0pt,labelsep=.5em]
   \item[\san{नामवत्} (nominal/indeclinable)] Nominal and indeclinable forms.
   \item[\san{क्रियावत्} (non-finite verb-derived)] Verb-derived forms that
@@ -226,120 +237,133 @@ The five token types classify forms and predicate constructions as follows:
   \item[\san{विदेशी} (foreign token)] A token of non-native origin occurring
   in its original script or adapted to the script of the text.
 \end{description}
-Token type establishes the broad class of the unit. Nominal forms receive
-further case, number, and gender values as applicable; finite verbs receive
-TAM and agreement values. The classification of foreign items and compound
-predicates requires additional decisions, discussed in Section~\ref{sec:scope}.
+The token type decides which further tags apply to a unit. Nominal forms get
+case, number and gender values, as applicable, whereas finite verbs get TAM
+and agreement values. Foreign tokens and compound predicates need some further
+decisions, which we discuss in Section~\ref{sec:scope}.
 
-\section{Morphological tagset}
+\section{Morphology}
 
-\subsection{Tense, aspect, and mood}
+\subsection{Tense, Aspect and Mood}
 
-Within morphology, TAM comprises six tense, four aspect, and sixteen mood
-values.
-Tense distinguishes simple and distant future, present, non-witnessed past,
-distant past, and simple past. Aspect distinguishes continuous/progressive,
-simple perfective, perfect, and habitual readings. Mood includes indicative,
+Morphology has six tense, four aspect and sixteen mood values. The tense
+values are simple future, distant future, present, non-witnessed past,
+distant past and simple past. The aspect values are continuous (progressive),
+simple perfective, perfect and habitual. The mood values are indicative,
 imperative, conditional, counter-factual, contra-expectation, subjunctive,
 desire, benediction, obligation, ability, possibility, dubitative,
-satisfactive, warning, hortative, and reportative values.
+satisfactive, warning, hortative and reportative.
 
-Tense, aspect, and mood are specified independently within morphology,
-even when one form expresses several of them. Inflection, auxiliaries, and particles can provide evidence for these
-values. The grammatical realization and applicability of each distinction
-must be established for each language.
+Tense, aspect and mood are tagged independently of each other, even when a
+single form expresses more than one of them. The evidence for a value may come
+from inflection, from an auxiliary or from a particle. Which of these
+distinctions a language actually makes, and how, has to be established for
+each language separately.
 
-\subsection{Inflectional features}
+\subsection{Inflectional Features}
 
-The inflectional inventory comprises person, number, case, and gender. Person
-has five values: first person, three second-person values distinguishing
-informal, ordinary, and respectful address, and third person. Number
-distinguishes singular, dual, and plural. The eight case values comprise the
-seven numbered cases and the vocative; gender distinguishes masculine,
-feminine, neuter, and common gender.
+The inflectional features are person, number, case and gender. Person has five
+values: first person, third person, and three second-person values for
+informal, ordinary and respectful address. Number is singular, dual or plural.
+Case has eight values, namely, the seven numbered cases (\textit{vibhakti})
+and the vocative. Gender is masculine, feminine, neuter or common.
 
-The numbered cases describe nominal forms. Case provides evidence for
-dependency analysis; the assignment of a relation also requires its sentence
-context. Number and gender values likewise require a language-specific
-account of the forms to which they apply.
+The numbered cases apply to nominal forms. Case is evidence for the dependency
+analysis, but assigning a relation also requires the context of the sentence.
+Similarly, the forms to which number and gender apply have to be described for
+each language.
 
-\subsection{Pragmatic features}
+\subsection{Pragmatic Features}
 
-The pragmatic inventory covers negation, honorificity, inclusivity, emphasis,
-interrogation, confirmation, evidentiality/reportative meaning, conjunction,
-humbleness, classifiers, specification, and comparison. Negation distinguishes
-absence, presence, and double negation; inclusivity distinguishes an
-unmarked/not-applicable value, exclusive reference, and inclusive reference.
-The remaining categories use present/absent values.
+The pragmatic features are negation, honorificity, inclusivity, emphasis,
+interrogation, confirmation, evidentiality (reportative meaning), conjunction,
+humbleness, classifiers, specification and comparison. Negation has three
+values: absent, present and double negation. Inclusivity distinguishes
+exclusive and inclusive reference, along with an unmarked (not applicable)
+value. The remaining features are simply marked as present or absent.
 
-The categories include both inflectional and lexical marking. Honorificity
-may interact with person or number, while a particle may mark emphasis or
-reportative meaning. Indian value names are unspecified for the classifier
-and comparative present/absent entries in the inventory.
+These features may be marked inflectionally or lexically. Honorificity, for
+example, may interact with person or number, whereas emphasis or reportative
+meaning may be marked by a particle.
 
-\subsection{Morphological tagging}
+\subsection{Morphological Tagging}
 
-Morphological tagging specifies a grammatical category, its value, and its
-level of realization in a word or word group. Example~1 assigns the
-present-tense value \tagname{vartamāna} to the verbal form \san{खादति}.
+A morphological tag specifies a category, its value and the level at which it
+is realized, i.e., within a word or in a word group. In Example~1, the
+Sanskrit verb \san{खादति} (\textiso{khādati}, `eats') is tagged with the
+present tense value \tagname{vartamāna}.
 \showexample{vartamana_san_ex1}
 \noindent
-Tense is realized morphologically in \san{खादति}. Person and number are
-recorded independently, although the same inflected form expresses these
-features. In another language, a comparable tense distinction may be realized
-through an auxiliary or a larger construction.
+Here, tense is realized morphologically, within the verb form itself. Person
+and number are tagged separately, even though the same inflected form
+expresses them. In another language, a comparable tense distinction may be
+realized through an auxiliary or a larger construction, as with the Hindi
+\hin{पकाता है} in Example~3.
 
-\section{Dependency tagset}
+\section{Dependency Relations}
+\label{sec:dependency}
 
-The dependency inventory organizes relations into \textit{kāraka},
-non-\textit{kāraka}, modification, interrogation, coordination, negation,
-purpose, comparison, clause, and verbal-relation families. Its distinctions
-include causative and mediating participants, spatial and temporal relations,
-reduplication, quoted utterances, complement clauses, and relations between
-actions. Punctuation has a separate label.
+The dependency relations fall into a number of families: \textit{kāraka}
+relations, non-\textit{kāraka} relations, and relations for modification,
+interrogation, coordination, negation, purpose, comparison, clauses and verbs.
+Among other things, they distinguish causative and mediating participants,
+spatial and temporal relations, reduplication, quoted speech, complement
+clauses and relations between actions. Punctuation has a label of its own.
 
-A dependency is a triple $\langle d,r,h\rangle$, where dependent $d$ bears
-relation $r$ to head $h$. Example~2, reproduced from the book, assigns the
-relations \tagname{kartā} and \tagname{karma} to the participants in a verbal
-predication.
+A dependency is a triple $\langle d,r,h\rangle$, where the dependent $d$ is
+related to the head $h$ by the relation $r$. Example~2, taken from the book,
+shows the relations \tagname{kartā} and \tagname{karma} in a simple
+transitive sentence.
 \showexample{karta_san_ex1}
 \noindent
-\san{देवदत्तः} bears the \tagname{kartā} relation and \san{ओदनं} the
-\tagname{karma} relation to \san{पचति}, the root verb. The distinction between
-syntactico-semantic role and morphological case permits the same relational
-analysis to be retained across voice constructions with different case
-marking.
+Here, \san{देवदत्तः} is the \tagname{kartā} and \san{ओदनं} is the
+\tagname{karma} of the root verb \san{पचति}. Since the relation is a
+syntactico-semantic role and not a case, the same analysis holds in the
+passive, where the case marking is different (Section~\ref{sec:voice}).
 
-The analysis records case on the nominal form, a dependency relation to the
-head, and voice on the sentence. These fields permit the relation and its
-formal realization to be examined independently.
+Example~3 gives the same sentence in the other five languages, also from the
+book. All five have the same dependency graph as Example~2, but the verb is
+written differently. In Marathi, Kannada and Malayalam, it is a single word.
+In Hindi, \hin{पकाता है} (\textiso{pakātā hai}) consists of a participle and
+an auxiliary, and in Bengali, \ben{রান্না করে} (\textiso{rānnā karē})
+combines the noun \ben{রান্না} (`cooking') with the light verb \ben{করা}
+(`to do'), i.e., it is a compound predicate. Samanvaya treats each of these as
+a single unit, shown joined by an underscore, and the relations attach to the
+unit as a whole. Without word grouping, the Hindi and Bengali graphs would
+contain an extra node with no counterpart in the other languages.
+\showexample{karta_multilingual}
+\noindent
+Thus, the case of a noun, its relation to the head and the voice of the
+sentence are recorded in three separate fields. This lets us compare a
+relation and its formal realization independently, both within a language
+and across languages.
 
-\section{Scope and unresolved decisions}
+\section{Open Issues}
 \label{sec:scope}
 
-Sentence-meaning tagging requires a policy for combining labels. A
-declarative sentence may also be negative or conditional. Annotation
-guidelines need to specify the permitted combinations and any precedence
-among these labels.
+Some annotation decisions are not settled by the tagset itself and have to be
+addressed by annotation guidelines. First, a sentence may have more than one
+meaning tag; a declarative sentence may also be negative or conditional. The
+guidelines need to specify which combinations are allowed and whether one
+label takes precedence over another. Second, the token types are defined on
+the basis of grammatical function, predicate composition and lexical origin,
+and these criteria can overlap. A foreign token, for instance, may function as
+a noun or as a verb. The guidelines need to specify how the token type is to
+be assigned in such cases.
 
-The token-type definitions address grammatical function, predicate composition,
-and lexical origin. Their interaction requires an explicit assignment policy.
-For example, a foreign token may have a nominal or verbal function. Guidelines
-need to specify how token types are assigned in such cases.
-
-This paper describes the tagset and selected analyses. Both worked examples
-are Sanskrit; the book and online reference provide multilingual
-illustrations. Assessment of inter-annotator agreement, parsing performance,
-cross-language consistency, and coverage of ambiguous constructions requires
-annotation studies. Correspondence with other schemes requires an explicit
-mapping of grammatical units and labels.
+Further, this paper only describes the tagset and illustrates it with a few
+analyses. Measuring inter-annotator agreement, parsing performance,
+consistency across languages and coverage of ambiguous constructions requires
+annotation studies, which we leave for future work. Likewise, a
+correspondence with AnnCorra, UD or other schemes requires an explicit mapping
+of units and labels.
 
 \section{Availability}
 
-The tag definitions and multilingual examples are available at
-\expandafter\url\expandafter{\tagseturl}. The accompanying
-\href{\tutorialurl}{tutorial}~\cite{tutorial} and the book~\cite{book} provide
-further discussion of the annotation scheme.
+The tag definitions and the multilingual examples can be found at
+\expandafter\url\expandafter{\tagseturl}. The
+\href{\tutorialurl}{tutorial}~\cite{tutorial} and the book~\cite{book} discuss
+the annotation scheme in more detail.
 
 % Change the BibTeX style here (for example: plain, unsrt, or abbrv).
 \bibliographystyle{abbrv}
