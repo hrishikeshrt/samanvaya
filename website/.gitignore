@@ -10,3 +10,6 @@ build/
 dist/
 paper/*.pdf
 paper/*-source.zip
+
+paper/*.bbl
+paper/*.blg

@@ -12,7 +12,7 @@ def prepare(destination):
     destination=Path(destination).resolve()
     destination.mkdir(parents=True,exist_ok=True)
     files=['languages.tex','metadata.tex','inventory.tex','example-commands.tex','examples.tex',
-           'consolidated.tex','inventory.py']
+           'consolidated.tex','inventory.py','references.bib']
     for name in files:
         shutil.copy2(source/name,destination/name)
     shutil.copy2(source/'samanvaya-tagset.tex',destination/'main.tex')
@@ -21,7 +21,7 @@ def prepare(destination):
     (destination/'build_paper.py').write_text(builder)
     for directory in ['fonts','figures']:
         shutil.copytree(source/directory,destination/directory,dirs_exist_ok=True)
-    (destination/'.gitignore').write_text('*.aux\n*.log\n*.out\n__pycache__/\n')
+    (destination/'.gitignore').write_text('*.aux\n*.log\n*.out\n*.bbl\n*.blg\n__pycache__/\n')
     (destination/'Makefile').write_text('.PHONY: paper\npaper:\n\tpython3 build_paper.py\n')
     readme=(source/'README.md').read_text().replace('samanvaya-tagset.tex','main.tex')
     readme+='\n## Overleaf project\n\nSelect `main.tex` as the main document and XeLaTeX as the compiler (TeX Live 2025). `make paper` regenerates inventory counts from `consolidated.tex`, compiles the PDF and creates `main-source.zip`. The project is self-contained: its source parser, fonts, figure, and original consolidated reference are included. No website build or workbooks are required.\n'

@@ -6,6 +6,8 @@ Compile from this directory:
 
 ```sh
 xelatex -interaction=nonstopmode -halt-on-error samanvaya-tagset.tex
+bibtex samanvaya-tagset
+xelatex -interaction=nonstopmode -halt-on-error samanvaya-tagset.tex
 xelatex -interaction=nonstopmode -halt-on-error samanvaya-tagset.tex
 ```
 
@@ -15,7 +17,7 @@ Or build, check the PDF and warnings, and package the submission sources:
 python3 build_paper.py
 ```
 
-Requires XeLaTeX (tested with TeX Live 2025) and Poppler's `pdfinfo`. The paper has no fixed page limit and contains a Sanskrit dependency example and a Sanskrit morphology example; its font setup supports Sanskrit, Hindi, Marathi, Bengali, Kannada and Malayalam. It links to https://samanvaya-tagset.github.io/ and its stable `/tutorial/` entry.
+Requires BibTeX, XeLaTeX (tested with TeX Live 2025) and Poppler's `pdfinfo`. The paper has no fixed page limit and contains a Sanskrit dependency example and a Sanskrit morphology example; its font setup supports Sanskrit, Hindi, Marathi, Bengali, Kannada and Malayalam. It links to https://samanvaya-tagset.github.io/ and its stable `/tutorial/` entry.
 
 ## Fonts and portability
 
@@ -23,7 +25,7 @@ The book's `preamble/languages.tex` uses Vesper Libre / Sanskrit 2003 / Noto Ser
 
 Five original, unmodified font files (four Indic faces and an ISO transliteration face) are included under `fonts/`, together with embedded copyright/license notices and SIL OFL 1.1 text available from the installed TeX Live Noto package. All font loading uses filenames and relative paths; it does not depend on macOS font-name discovery or the original book checkout. Latin text uses TeX Gyre Pagella files shipped by TeX Live. Bold Indic spans use fontspec's synthetic emboldening of the bundled regular faces.
 
-arXiv currently supports XeLaTeX and recommends filename-based font loading. Select the **xelatex** processor and **TeX Live 2025**. Its policy and filename guidance are documented at https://info.arxiv.org/help/faq/texlive.html#notes-concerning-the-use-of-xelatex . The source ZIP includes the TeX sources, the example diagram, and the licensed font assets; no workbooks, editorial audit files, cache files or local paths are needed. The inline bibliography requires no BibTeX pass. The archive is prepared for review, not submitted automatically.
+arXiv currently supports XeLaTeX and recommends filename-based font loading. Select the **xelatex** processor and **TeX Live 2025**. Its policy and filename guidance are documented at https://info.arxiv.org/help/faq/texlive.html#notes-concerning-the-use-of-xelatex . The source ZIP includes the TeX sources, the example diagram, and the licensed font assets; no workbooks, editorial audit files, cache files or local paths are needed. References are in `references.bib`. Change `\bibliographystyle{abbrv}` in the main TeX file to choose another standard BibTeX style, such as `plain` or `unsrt`, then rebuild. The builder runs XeLaTeX, BibTeX, and two further XeLaTeX passes. The source ZIP includes the `.bib` and generated `.bbl` files; include the `.bst` file too if choosing a custom style. The archive is prepared for review, not submitted automatically.
 
 The original font notices are preserved in `fonts/FONT-NOTICES.txt`, and the redistribution terms in `fonts/OFL.txt` apply to the font assets. Select an appropriate article license when submitting; the article's license has not been assigned by this build.
 
@@ -51,6 +53,6 @@ Outstanding decisions:
 - Add a compact aligned analysis across languages if the paper is to substantiate its cross-language design independently of the book; the two worked examples currently included are Sanskrit, as requested.
 - Finalize affiliations, release/version identification, the public resource licence, and the live website URL before submission.
 
-The related-work section cites the Pāṇinian computational tradition and Universal Dependencies. These references provide context; no formal conversion or comparative evaluation is claimed.
+The related-work section cites the Pāṇinian computational tradition, LTRC AnnCorra, the Hindi/Urdu treebank, and Universal Dependencies. These references provide context; no formal conversion or comparative evaluation is claimed.
 
 TAM is a subgroup of morphology, not a separate tagset. Tense, Aspect and Mood remain selectable morphology categories and can be compared with its other categories. The source handout's older section headings do not imply a separate TAM layer in the website or paper.

@@ -2,11 +2,13 @@
 \documentclass[11pt,a4paper]{article}
 
 % Page layout and multilingual fonts.
-\usepackage[
-  margin=20mm,
-  headheight=13pt,
-  footskip=9mm
-]{geometry}
+%\usepackage[
+%  margin=20mm,
+%  headheight=13pt,
+%  footskip=9mm
+%]{geometry}
+\usepackage{fullpage}
+
 \input{languages}
 
 % Tables, examples, and typography.
@@ -20,6 +22,7 @@
 \usepackage{xcolor}
 \usepackage{microtype}
 \usepackage{hyperref}
+%\usepackage{times}
 
 % Paper metadata, generated inventory, and example definitions.
 \input{metadata}
@@ -41,6 +44,7 @@
 \titlespacing*{\section}{0pt}{8pt}{4pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
 \setlist[itemize]{leftmargin=*,nosep,topsep=2pt}
 \urlstyle{same}
 
@@ -54,12 +58,14 @@
   {\footnotesize\affiliations}\par\vspace{5pt}
   \href{\tagseturl}{\textbf{\tagseturl}}
 \end{center}
+
 \begin{abstract}
-  Samanvaya is a grammatical tagging scheme for Indian languages, which
+  \textbf{Samanvaya} (which means ``harmony'' or ``coordination'') is a
+  grammatical tagging scheme for Indian languages, which
   combines sentence-level descriptions of
   meaning, structure, and voice with word-level token types, morphology,
   and dependency relations.
-  Grammatical word groups accommodate expressions
+  Grammatical word groups combine expressions
   whose written word boundaries differ across languages. The tagset
   contains \sentenceTagCount{} sentence-level values,
   \tokenTypeCount{} token types, \morphologyTagCount{} morphological
@@ -98,6 +104,18 @@ Samanvaya adopts this grammatical orientation and supplies a common inventory
 with examples from six languages. Its dependency terminology should be read
 in that tradition, particularly when comparing a \textit{kāraka} relation
 with a surface subject or object label.
+
+The Language Technologies Research Centre (LTRC), IIIT Hyderabad, developed
+AnnCorra as a common scheme for part-of-speech (POS) and chunk tagging across
+Indian languages~\cite{anncorra}. Its POS tags identify lexical categories,
+with gender, number, and person supplied through morphological analysis.
+Chunk tags distinguish units such as noun groups and finite and non-finite
+verb groups. The LTRC dependency framework uses Pāṇinian
+\textit{kāraka} and other relations to represent syntactico-semantic
+structure, as illustrated in the Hindi/Urdu treebank~\cite{hutb}.
+Samanvaya shares this separation of grammatical categories, features, and
+relations. Its token types, sentence-level tagsets, and morphological values
+provide the particular classification described here.
 
 Universal Dependencies~\cite{ud} also separates part-of-speech categories,
 morphological features, and dependency relations in a cross-linguistic
@@ -319,31 +337,14 @@ mapping of grammatical units and labels.
 \section{Availability}
 
 The tag definitions and multilingual examples are available at
-\href{\tagseturl}{\tagseturl}. The accompanying
+\expandafter\url\expandafter{\tagseturl}. The accompanying
 \href{\tutorialurl}{tutorial}~\cite{tutorial} and the book~\cite{book} provide
 further discussion of the annotation scheme.
 
+% Change the BibTeX style here (for example: plain, unsrt, or abbrv).
+\bibliographystyle{abbrv}
 \begingroup
 \small
-\begin{thebibliography}{4}
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-  \bibitem{book} C. Dangarikar, A. Bhattacharya, Karthika N J, H. Terdalkar,
-  P. Bhattacharyya, A. Kulkarni, C. S. Lakkundi, G. Ramakrishnan, and Shivani V.
-  2024. \textit{Samanvaya: An Interlingua for Unity of Indian Languages}.
-  Central Sanskrit University. ISBN 978-93-48435-21-7.
-  \bibitem{paninian} Akshar Bharati, Vineet Chaitanya, and Rajeev Sangal.
-  1995. \textit{Natural Language Processing: A Paninian Perspective}.
-  Prentice-Hall of India, New Delhi.
-
-  \bibitem{ud} Marie-Catherine de Marneffe, Christopher D. Manning,
-  Joakim Nivre, and Daniel Zeman. 2021. Universal Dependencies.
-  \textit{Computational Linguistics}, 47(2):255--308.
-  \url{https://doi.org/10.1162/coli_a_00402}.
-
-  \bibitem{tutorial} Samanvaya collaborators.
-  \textit{Samanvaya: Building Grammar-Aware Resources and Annotation Standards
-  for Indian Languages}. ICON 2026 tutorial.
-  \url{https://samanvaya-tutorial.github.io/}.
-\end{thebibliography}
+\bibliography{references}
 \endgroup
 \end{document}
