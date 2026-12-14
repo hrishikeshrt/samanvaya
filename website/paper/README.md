@@ -1,6 +1,6 @@
 # Samanvaya tagset paper
 
-`samanvaya-tagset.tex` is the main source. `metadata.tex` contains the canonical website URL, the current eight-author list, and numbered affiliations. Hrishikesh Terdalkar is third; Shubhangi Agarwal and Srinidhi Balasubramanian are included at IIT Kanpur. The PDF author metadata uses the same names and order. This draft describes the tagset and its reference artifact without inventing evaluation results.
+`samanvaya-tagset.tex` is the main source. Edit author names, affiliations, and website URLs in `metadata.tex`; references are in `references.bib`.
 
 Compile from this directory:
 
@@ -40,19 +40,3 @@ The attributed quotation comes verbatim from `book/frontmatter/preface.tex`; the
 `make paper` now reads `consolidated.tex` through `inventory.py` before compiling. It generates `inventory.tex`, which the manuscript loads with `\input{inventory}`. The generated file records the handout's SHA-256 and counts sentence meaning (8), sentence structure (3), voice (3), token types (5), dependency relations (64, plus punctuation separately), TAM values (26) and other morphology/pragmatics values (46). TAM is part of morphology, giving 72 morphological values in total; stems and token types are excluded from that total.
 
 The paper explains the sentence-level/word-level organization and names all five token types. Earlier workbook-derived counts (69 illustrated relation labels and 79 morphology-catalogue entries including lexical entries) use a different inventory and counting basis; they are no longer used as consolidated inventory statistics. The paper's source ZIP contains the generated `inventory.tex`; it does not require compiling or including the complete, separately typeset handout. The two grammatical examples remain defined in `examples.tex` and displayed with `\showexample`.
-
-## Editorial review before submission
-
-The paper is a description of the tagging scheme and its consolidated inventory. It does not establish tagging reliability, cross-language transfer, parser performance, or equivalence to another framework.
-
-Outstanding decisions:
-
-- Specify whether sentence-meaning labels such as declarative, negative, and conditional may co-occur or require precedence.
-- Specify how foreign items and compound predicates interact with nominal, non-finite, and finite token types. Origin, composition, and grammatical function are different axes.
-- Adjudicate differences between the consolidated inventory and the broader examples, including सामान्य / Simple Perfective and the examples labelled Simple. Do not treat an automated match as linguistic adjudication.
-- Add a compact aligned analysis across languages if the paper is to substantiate its cross-language design independently of the book; the two worked examples currently included are Sanskrit, as requested.
-- Finalize affiliations, release/version identification, the public resource licence, and the live website URL before submission.
-
-The related-work section cites the Pāṇinian computational tradition, LTRC AnnCorra, the Hindi/Urdu treebank, and Universal Dependencies. These references provide context; no formal conversion or comparative evaluation is claimed.
-
-TAM is a subgroup of morphology, not a separate tagset. Tense, Aspect and Mood remain selectable morphology categories and can be compared with its other categories. The source handout's older section headings do not imply a separate TAM layer in the website or paper.
